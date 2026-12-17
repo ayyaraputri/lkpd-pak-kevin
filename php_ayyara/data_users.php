@@ -8,14 +8,14 @@
     <style>
 
     table {
-        width: 30%;
+        width: 40%; /* Dilebarkan sedikit biar kolom Aksi muat lega */
         border-collapse: collapse;
         margin-top: 20px;
     }
 
     th, td {
         border: 1px solid #cbd5e1;
-        padding: px;
+        padding: 8px;
         text-align: center;
         font-size: 16px;
     }
@@ -36,6 +36,7 @@
             <th>ID</th>
             <th>Username</th>
             <th>Role</th>
+            <th>Aksi</th> <!-- 1. Tambahan kolom judul -->
         </tr>
 
         <?php
@@ -48,10 +49,14 @@
             <td> <?php echo $baris['id_user']; ?> </td>
             <td> <?php echo $baris['username']; ?> </td>
             <td> <?php echo $baris['role']; ?> </td>
+            <td>
+                <a href="hapus.php?id=<?php echo $baris['id_user']; ?>" 
+                   onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+            </td>
         </tr>
         
         <?php
-            } // Menutup kurung kurawal while
+            } 
         ?>
     </table>
 </body>
